@@ -64,8 +64,8 @@ services:
       MYSQL_DATABASE: videohosting
       MYSQL_USER: user
       MYSQL_PASSWORD: 1234
-    ports:
-      - "3306:3306"
+    # ports:
+    #  - "3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     networks:
