@@ -37,7 +37,7 @@ class VideoPolicy
      */
     public function update(User $user, Video $video): bool
     {
-        return false;
+        return $user->id === $video->user_id;
     }
 
     /**
@@ -45,7 +45,7 @@ class VideoPolicy
      */
     public function delete(User $user, Video $video): bool
     {
-        return false;
+        return $user->id === $video->user_id;
     }
 
     /**

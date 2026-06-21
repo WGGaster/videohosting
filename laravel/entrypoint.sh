@@ -15,4 +15,6 @@ if [ ! -f ".env" ]; then
     php artisan key:generate
 fi
 
+chown -R www-data:www-data /var/www/laravel/storage /var/www/laravel/bootstrap/cache
+
 php-fpm

@@ -9,6 +9,7 @@ services:
       - "443:443"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./laravel/storage/app/public:/var/www/laravel/storage/app/public:ro
       - ./nginx/certs:/etc/nginx/certs:ro
       - ./laravel/public:/var/www/laravel/public:ro
     depends_on:
