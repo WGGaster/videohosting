@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class GitHubController extends Controller
@@ -24,11 +25,12 @@ class GitHubController extends Controller
                 'name' => $githubUser->name ?? $githubUser->nickname,
                 'email' => $githubUser->email,
                 'avatar' => $githubUser->avatar,
+                'password' => bcrypt(Str::random(32)),  // ← добавь эту строку
             ]
         );
 
         Auth::login($user);
 
-        return redirect('/dashboard');
+        return redirect('/videos');
     }
 }

@@ -40,17 +40,15 @@ class VideoController extends Controller
         return view('videos.create');
     }
 
-    // Сохранение видео
     public function store(Request $request)
     {
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string|max:5000',
-            'video' => 'required|file|mimes:mp4,webm,ogg|max:102400',
+            'video' => 'required|file|mimes:mp4,webm,ogg|max:10485760',
             'thumbnail' => 'nullable|image|max:2048',
         ]);
 
-        // Сохраняем файл
         $path = $request->file('video')->store('videos', 'public');
 
         $thumbnailPath = null;
@@ -66,7 +64,6 @@ class VideoController extends Controller
             'thumbnail_path' => $thumbnailPath,
         ]);
 
-        // Публикуем событие в Redis
         $redis = new RedisClient([
             'scheme' => 'tcp',
             'host' => env('REDIS_HOST', 'redis'),
@@ -83,13 +80,11 @@ class VideoController extends Controller
             ->with('success', 'Видео загружено!');
     }
 
-    // Просмотр одного видео
     public function show(Video $video)
     {
         $video->load('user', 'comments.user');
         $video->increment('views_count');
 
-        // Публикуем обновление просмотров
         $redis = new RedisClient([
             'scheme' => 'tcp',
             'host' => env('REDIS_HOST', 'redis'),
