@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Predis\Client as RedisClient;
 
 class VideoController extends Controller
 {
@@ -46,7 +47,12 @@ class VideoController extends Controller
         ]);
 
         // Публикуем событие в Redis
-        Redis::publish('video.created', json_encode([
+        $redis = new RedisClient([
+            'scheme' => 'tcp',
+            'host' => env('REDIS_HOST', 'redis'),
+            'port' => env('REDIS_PORT', 6379),
+        ]);
+        $redis->publish('video.created', json_encode([
             'event' => 'video.created',
             'video_id' => $video->id,
             'user_id' => Auth::id(),
@@ -64,7 +70,12 @@ class VideoController extends Controller
         $video->increment('views_count');
 
         // Публикуем обновление просмотров
-        Redis::publish('video.updated', json_encode([
+        $redis = new RedisClient([
+            'scheme' => 'tcp',
+            'host' => env('REDIS_HOST', 'redis'),
+            'port' => env('REDIS_PORT', 6379),
+        ]);
+        $redis->publish('video.updated', json_encode([
             'event' => 'video.updated',
             'video_id' => $video->id,
             'views_count' => $video->views_count,
