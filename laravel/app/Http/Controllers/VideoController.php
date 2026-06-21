@@ -12,7 +12,6 @@ class VideoController extends Controller
 {
     use AuthorizesRequests;
 
-    // Список всех видео (главная страница)
     public function index()
     {
         $videos = Video::with('user')
@@ -22,7 +21,6 @@ class VideoController extends Controller
         return view('videos.index', compact('videos'));
     }
 
-    // Форма создания видео
     public function create()
     {
         return view('videos.create');
@@ -75,14 +73,12 @@ class VideoController extends Controller
         return view('videos.show', compact('video'));
     }
 
-    // Форма редактирования
     public function edit(Video $video)
     {
         $this->authorize('update', $video);
         return view('videos.edit', compact('video'));
     }
 
-    // Обновление видео
     public function update(Request $request, Video $video)
     {
         $this->authorize('update', $video);
@@ -98,7 +94,6 @@ class VideoController extends Controller
             ->with('success', 'Обновлено!');
     }
 
-    // Удаление видео
     public function destroy(Video $video)
     {
         $this->authorize('delete', $video);
@@ -107,4 +102,14 @@ class VideoController extends Controller
         return redirect()->route('videos.index')
             ->with('success', 'Видео удалено');
     }
+
+    public function myVideos()
+    {
+        $videos = Video::where('user_id', Auth::id())
+            ->orderBy('created_at', 'desc')
+            ->paginate(12);
+
+        return view('videos.my', compact('videos'));
+    }
+
 }
