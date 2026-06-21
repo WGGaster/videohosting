@@ -35,23 +35,18 @@
                     {{ $video->views_count }} просмотров
                 </p>
 
-                <!-- React-компонент для WebSocket (добавим позже) -->
-                <div id="video-stats"
-                     data-video-stats
-                     data-video-id="{{ $video->id }}"
-                     data-video-owner="{{ $video->user_id }}">
+                <!-- React-компонент для WebSocket-->
+                <div id="video-stats" 
+                    data-video-stats
+                    data-video-id="{{ $video->id }}"
+                    data-video-owner="{{ $video->user_id }}"
+                    data-initial-views="{{ $video->views_count }}">
                 </div>
 
                 <hr class="my-4">
 
                 <!-- Комментарии -->
-                <h3 class="text-xl font-bold mb-4">Комментарии</h3>
-                @foreach($video->comments as $comment)
-                    <div class="bg-gray-50 p-3 rounded mb-2">
-                        <strong>{{ $comment->user->name }}</strong>
-                        <p>{{ $comment->body }}</p>
-                    </div>
-                @endforeach
+                <div data-comments data-video-id="{{ $video->id }}"></div>
             </div>
         </div>
     </div>

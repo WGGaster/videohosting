@@ -22,6 +22,11 @@
                     </div>
 
                     <div class="mb-4">
+                        <label class="block text-gray-700">Превью (картинка)</label>
+                        <input type="file" name="thumbnail" accept="image/*" class="w-full">
+                    </div>
+
+                    <div class="mb-4">
                         <label class="block text-gray-700">Видеофайл</label>
                         <input type="file" name="video" accept="video/*" class="w-full" required>
                     </div>

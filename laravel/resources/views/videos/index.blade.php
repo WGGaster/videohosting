@@ -7,12 +7,6 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="mb-4">
-                <a href="{{ route('videos.create') }}" class="bg-blue-500 text-white px-4 py-2 rounded">
-                    Загрузить видео
-                </a>
-            </div>
-
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 @foreach($videos as $video)
                     <div class="bg-white rounded-lg shadow p-4">
@@ -23,15 +17,19 @@
                             <h3 class="font-bold mt-2">{{ $video->title }}</h3>
                         </a>
                         <p class="text-sm text-gray-500">
-                            {{ $video->user->name }} • {{ $video->views_count }} просмотров
+                            <a href="{{ route('channel', $video->user) }}" class="text-blue-500 hover:underline">
+                                {{ $video->user->channel_name ?? $video->user->name }}
+                            </a> • {{ $video->views_count }} просмотров
                         </p>
                     </div>
                 @endforeach
             </div>
 
-            <div class="mt-4">
-                {{ $videos->links() }}
-            </div>
+            @if(method_exists($videos, 'links'))
+                <div class="mt-4">
+                    {{ $videos->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </x-app-layout>

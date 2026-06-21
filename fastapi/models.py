@@ -4,6 +4,12 @@ from datetime import datetime
 
 Base = declarative_base()
 
+class User(Base):
+    __tablename__ = "users"
+    id = Column(Integer, primary_key=True)
+    name = Column(String(255))
+    email = Column(String(255))
+
 class Video(Base):
     __tablename__ = "videos"
     id = Column(Integer, primary_key=True)
@@ -27,3 +33,12 @@ class Subscription(Base):
     subscriber_id = Column(Integer, ForeignKey("users.id"))
     channel_id = Column(Integer, ForeignKey("users.id"))
     __table_args__ = (UniqueConstraint("subscriber_id", "channel_id"),)
+
+class Comment(Base):
+    __tablename__ = "comments"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    video_id = Column(Integer, ForeignKey("videos.id"))
+    body = Column(Text)
+    created_at = Column(DateTime, default=datetime.utcnow)
+

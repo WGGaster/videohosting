@@ -7,6 +7,11 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="mb-4">
+                <a href="{{ route('videos.create') }}" class="bg-blue-500 text-white px-4 py-2 rounded">
+                    Загрузить видео
+                </a>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 @foreach($videos as $video)
                     <div class="bg-white rounded-lg shadow p-4">

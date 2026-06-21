@@ -19,9 +19,11 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/channel/{user}', [VideoController::class, 'channel'])->name('channel');
+    Route::get('/my-videos', [VideoController::class, 'myVideos'])->name('videos.my');
+    Route::post('/subscribe/{user}', [VideoController::class, 'subscribe'])->name('subscribe');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/my-videos', [VideoController::class, 'myVideos'])->name('videos.my');
 });
 
 require __DIR__.'/auth.php';
