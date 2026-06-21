@@ -36,7 +36,8 @@
                 </p>
 
                 <!-- React-компонент для WebSocket (добавим позже) -->
-                <div id="video-stats" 
+                <div id="video-stats"
+                     data-video-stats
                      data-video-id="{{ $video->id }}"
                      data-video-owner="{{ $video->user_id }}">
                 </div>
