@@ -68,14 +68,13 @@
 
 ### 👥 Социальное
 - Комментарии через REST API (FastAPI)
-- Лайки с real-time обновлением
+- Лайки
+- просмотры с реалтайм обновлением
 - Подписка/отписка на каналы
 - Страница канала пользователя
 
 ### ⚡ Real-time
 - Просмотры обновляются мгновенно у всех зрителей
-- Лайки обновляются мгновенно
-- Цепочка: **Laravel → Redis Publish → FastAPI Subscribe → WebSocket → React**
 
 ---
 
@@ -187,42 +186,6 @@ videohosting/
 
 ---
 
-## База данных
-
-### ER-диаграмма
-
-```
-┌──────────┐     ┌──────────┐     ┌──────────────┐
-│  users   │────▶│  videos  │────▶│   comments   │
-│          │ 1:N │          │ 1:N │              │
-│  id (PK) │     │  id (PK) │     │  id (PK)     │
-│  name    │     │  user_id │     │  user_id (FK)│
-│  email   │     │  title   │     │  video_id(FK)│
-│  channel │     │  file    │     │  body        │
-└────┬─────┘     └────┬─────┘     └──────────────┘
-     │                │
-     │         ┌──────┴──────┐     ┌──────────────┐
-     │         │    likes    │     │subscriptions │
-     │         │  user_id    │     │ subscriber_id│
-     └─────────│  video_id   │     │ channel_id   │
-               │  UNIQUE     │     │  UNIQUE      │
-               └─────────────┘     └──────────────┘
-```
-
-### Таблицы и связи
-
-| Таблица | Поля | Связи |
-|---------|------|-------|
-| **users** | id, name, email, password, github_id, channel_name, avatar | 1:N videos, 1:N comments, 1:N likes |
-| **videos** | id, user_id (FK), title, description, file_path, thumbnail_path, views_count | 1:N comments, 1:N likes |
-| **comments** | id, user_id (FK), video_id (FK), body | — |
-| **likes** | id, user_id (FK), video_id (FK), UNIQUE(user_id, video_id) | — |
-| **subscriptions** | id, subscriber_id (FK→users), channel_id (FK→users), UNIQUE | — |
-
-Все таблицы нормализованы, внешние ключи проиндексированы.
-
----
-
 ## API FastAPI
 
 ### REST-эндпоинты
@@ -240,12 +203,6 @@ videohosting/
 | Эндпоинт | Описание |
 |----------|----------|
 | `wss://api.vh.khalitov.ai-info.ru/ws/video/{id}` | Real-time обновления просмотров и лайков |
-
-**Формат сообщений:**
-```json
-{"event": "video.updated", "video_id": 1, "views_count": 42}
-{"event": "video.liked", "video_id": 1, "likes_count": 15}
-```
 
 ---
 
